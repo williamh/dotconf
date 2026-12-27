@@ -2,7 +2,7 @@ TARGET=module
 OBJS=module.o
 
 #######################
-CFLAGS=-Wall -O2 -g
+CFLAGS=-Wall -O2 -g -fPIC
 LDFLAGS=
 LIBS=-ldotconf -ldl
 CC=gcc
