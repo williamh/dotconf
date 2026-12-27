@@ -3,8 +3,8 @@
 function makepool() {
 cd libpool
 echo building libpool.
-make > /dev/null 2>&1
-test $? -ne 0 && { echo unable to build libpool!; exit ;}
+make > /dev/null
+test $? -ne 0 && { echo unable to build libpool!; failed=1; exit $failed;}
 cd ..
 }
 
@@ -14,8 +14,8 @@ function dotest() {
 
 	echo -en test: $d "\t\t"
 	cd $d
-	make > /dev/null 2>&1
-	test "$?" -ne "0" && { echo "make for test {$d} failed!"; failed=1;}
+	make > /dev/null
+	test "$?" -ne "0" && { echo "make for test {$d} failed!"; failed=1; exit $failed;}
 
 	a="$@"
 	$a > testoutput 2>&1
@@ -29,7 +29,7 @@ function dotest() {
 		echo "success";
 	fi
 
-	make clean > /dev/null 2>&1
+	make clean > /dev/null
 	cd ..
 }
 
@@ -44,3 +44,5 @@ dotest argdouble ./argdouble
 makepool
 dotest context ./context
 dotest duplicates ./duplicate sample.conf
+
+exit "$failed"
